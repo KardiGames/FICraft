@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6a691ee4e6ed488471cad8d65e47e, type: 3}
+  m_Name: BaseBuilding
+  m_EditorClassIdentifier: FICraft.Core::FICraft.Data.BuildingDefinition
+  displayName: "\u0411\u0430\u0437\u0430"
+  category: 0
+  cost: 0
+  buildTime: 0
+  maxHp: 1500
+  footprint: {x: 1, y: 1}
+  production:
+    kind: 1
+    input: 0
+    inputPerSecond: 0
+    output: 1
+    outputPerSecond: 3
+    batchInputAmount: 0
+    batchOutputAmount: 1
+    batchDurationSeconds: 1
+  weapon:
+    damage: 8
+    range: 2.5
+    cooldownSeconds: 0.7
+  visual:
+    shape: 0
+    size: {x: 0.95, y: 1, z: 0.95}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    offset: {x: 0, y: 0, z: 0}

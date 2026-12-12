@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="17" result="Passed" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0,131489">
+  <test-suite type="TestSuite" id="1000" name="FICraft" fullname="FICraft" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.131489" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1020" name="FICraft.Core.Tests.dll" fullname="C:/Users/1/Unity/FICraft/Library/ScriptAssemblies/FICraft.Core.Tests.dll" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.116120" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="12052" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1021" name="FICraft" fullname="FICraft" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.114659" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1022" name="Tests" fullname="FICraft.Tests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.113025" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="BuildRulesTests" fullname="FICraft.Tests.BuildRulesTests" classname="FICraft.Tests.BuildRulesTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.084163" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1010" name="CannotBuildNextToEnemyBase" fullname="FICraft.Tests.BuildRulesTests.CannotBuildNextToEnemyBase" methodname="CannotBuildNextToEnemyBase" classname="FICraft.Tests.BuildRulesTests" runstate="Runnable" seed="455158826" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.040523" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="CheckPlacementDoesNotSpendOre" fullname="FICraft.Tests.BuildRulesTests.CheckPlacementDoesNotSpendOre" methodname="CheckPlacementDoesNotSpendOre" classname="FICraft.Tests.BuildRulesTests" runstate="Runnable" seed="1297408902" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.003004" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="ConstructionDoesNotExtendBuildNetwork" fullname="FICraft.Tests.BuildRulesTests.ConstructionDoesNotExtendBuildNetwork" methodname="ConstructionDoesNotExtendBuildNetwork" classname="FICraft.Tests.BuildRulesTests" runstate="Runnable" seed="447124875" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.003113" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="DiagonalNeighbourCountsAsAdjacent" fullname="FICraft.Tests.BuildRulesTests.DiagonalNeighbourCountsAsAdjacent" methodname="DiagonalNeighbourCountsAsAdjacent" classname="FICraft.Tests.BuildRulesTests" runstate="Runnable" seed="565725298" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.000992" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="PlacementChargesOre" fullname="FICraft.Tests.BuildRulesTests.PlacementChargesOre" methodname="PlacementChargesOre" classname="FICraft.Tests.BuildRulesTests" runstate="Runnable" seed="1260093485" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.000799" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="PlacementFailsWithoutOre" fullname="FICraft.Tests.BuildRulesTests.PlacementFailsWithoutOre" methodname="PlacementFailsWithoutOre" classname="FICraft.Tests.BuildRulesTests" runstate="Runnable" seed="633336258" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.001672" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="PlacementRejectsCellOutsideMap" fullname="FICraft.Tests.BuildRulesTests.PlacementRejectsCellOutsideMap" methodname="PlacementRejectsCellOutsideMap" classname="FICraft.Tests.BuildRulesTests" runstate="Runnable" seed="938953829" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.000755" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="PlacementRejectsOccupiedCell" fullname="FICraft.Tests.BuildRulesTests.PlacementRejectsOccupiedCell" methodname="PlacementRejectsOccupiedCell" classname="FICraft.Tests.BuildRulesTests" runstate="Runnable" seed="1875030524" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.001024" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="PlacementRequiresAdjacencyToCompletedBuilding" fullname="FICraft.Tests.BuildRulesTests.PlacementRequiresAdjacencyToCompletedBuilding" methodname="PlacementRequiresAdjacencyToCompletedBuilding" classname="FICraft.Tests.BuildRulesTests" runstate="Runnable" seed="417642445" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.000809" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1011" name="EconomyTests" fullname="FICraft.Tests.EconomyTests" classname="FICraft.Tests.EconomyTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.024352" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1017" name="BarracksConsumesPartsAndSpawnsUnit" fullname="FICraft.Tests.EconomyTests.BarracksConsumesPartsAndSpawnsUnit" methodname="BarracksConsumesPartsAndSpawnsUnit" classname="FICraft.Tests.EconomyTests" runstate="Runnable" seed="1119517523" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.006680" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="BarracksRespectUnitCap" fullname="FICraft.Tests.EconomyTests.BarracksRespectUnitCap" methodname="BarracksRespectUnitCap" classname="FICraft.Tests.EconomyTests" runstate="Runnable" seed="364974431" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.001987" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="BarracksWaitsWithoutParts" fullname="FICraft.Tests.EconomyTests.BarracksWaitsWithoutParts" methodname="BarracksWaitsWithoutParts" classname="FICraft.Tests.EconomyTests" runstate="Runnable" seed="1331653175" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.001226" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="BaseGeneratesOreForBothPlayers" fullname="FICraft.Tests.EconomyTests.BaseGeneratesOreForBothPlayers" methodname="BaseGeneratesOreForBothPlayers" classname="FICraft.Tests.EconomyTests" runstate="Runnable" seed="2039675137" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.001341" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="FactoryStallsWithoutOre" fullname="FICraft.Tests.EconomyTests.FactoryStallsWithoutOre" methodname="FactoryStallsWithoutOre" classname="FICraft.Tests.EconomyTests" runstate="Runnable" seed="46118360" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.001464" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="FactoryStopsWhenOreRunsOut" fullname="FICraft.Tests.EconomyTests.FactoryStopsWhenOreRunsOut" methodname="FactoryStopsWhenOreRunsOut" classname="FICraft.Tests.EconomyTests" runstate="Runnable" seed="134621071" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.001417" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="FactoryTurnsOreIntoParts" fullname="FICraft.Tests.EconomyTests.FactoryTurnsOreIntoParts" methodname="FactoryTurnsOreIntoParts" classname="FICraft.Tests.EconomyTests" runstate="Runnable" seed="780419514" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.002343" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="OreIsCapped" fullname="FICraft.Tests.EconomyTests.OreIsCapped" methodname="OreIsCapped" classname="FICraft.Tests.EconomyTests" runstate="Runnable" seed="865859940" result="Passed" start-time="2026-12-12 20:38:56Z" end-time="2026-12-12 20:38:56Z" duration="0.001150" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/1/AppData/LocalLow/DefaultCompany/FICraft\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

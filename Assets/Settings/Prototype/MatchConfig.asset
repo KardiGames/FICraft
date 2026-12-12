@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2292a74f869196a49b6466bc58f98d30, type: 3}
+  m_Name: MatchConfig
+  m_EditorClassIdentifier: FICraft.Core::FICraft.Data.MatchConfig
+  mapSize: 25
+  playerBaseCell: {x: 5, y: 5}
+  enemyBaseCell: {x: 19, y: 19}
+  unitCap: 30
+  tickRate: 30
+  economy: {fileID: 11400000, guid: a0de3fc0fd0823d42a84d730e820ab41, type: 2}
+  baseBuilding: {fileID: 11400000, guid: 183da0f6f8602a441816f7e64b3bbabb, type: 2}
+  buildableBuildings:
+  - {fileID: 11400000, guid: f592fc269dd2a91468808dd33350d856, type: 2}
+  - {fileID: 11400000, guid: 57ef2f086fd037e4faeef706c2ac368e, type: 2}
+  - {fileID: 11400000, guid: fe804658ecf45eb44800c2f420302dbf, type: 2}
+  unit: {fileID: 11400000, guid: 6d95ad699c2a5094e8e87432e93454d0, type: 2}
