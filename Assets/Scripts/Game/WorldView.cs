@@ -9,6 +9,7 @@ namespace FICraft.Game
     {
         MatchSimulation _simulation;
         MatchConfig _config;
+        TracerPool _tracers;
         readonly Dictionary<Building, BuildingView> _buildingViews = new Dictionary<Building, BuildingView>();
         readonly Dictionary<Unit, UnitView> _unitViews = new Dictionary<Unit, UnitView>();
 
@@ -19,6 +20,11 @@ namespace FICraft.Game
 
             BuildGround();
 
+            var tracers = new GameObject("Tracers");
+            tracers.transform.SetParent(transform, false);
+            _tracers = tracers.AddComponent<TracerPool>();
+            _tracers.Initialize(64);
+
             for (int i = 0; i < simulation.Buildings.Count; i++)
                 CreateBuildingView(simulation.Buildings[i]);
             for (int i = 0; i < simulation.Units.Count; i++)
@@ -26,6 +32,9 @@ namespace FICraft.Game
 
             simulation.BuildingPlaced += CreateBuildingView;
             simulation.UnitSpawned += CreateUnitView;
+            simulation.BuildingDestroyed += OnBuildingDestroyed;
+            simulation.UnitDestroyed += OnUnitDestroyed;
+            simulation.ShotFired += _tracers.Show;
         }
 
         void OnDestroy()
@@ -35,6 +44,9 @@ namespace FICraft.Game
 
             _simulation.BuildingPlaced -= CreateBuildingView;
             _simulation.UnitSpawned -= CreateUnitView;
+            _simulation.BuildingDestroyed -= OnBuildingDestroyed;
+            _simulation.UnitDestroyed -= OnUnitDestroyed;
+            _simulation.ShotFired -= _tracers.Show;
         }
 
         void BuildGround()
@@ -83,6 +95,26 @@ namespace FICraft.Game
             grid.AddComponent<MeshFilter>().sharedMesh = mesh;
             grid.AddComponent<MeshRenderer>().material =
                 PrimitiveFactory.CreateUnlitMaterial(new Color(0.24f, 0.27f, 0.32f));
+        }
+
+        void OnBuildingDestroyed(Building building)
+        {
+            if (_buildingViews.TryGetValue(building, out BuildingView view))
+            {
+                _buildingViews.Remove(building);
+                if (view != null)
+                    Destroy(view.gameObject);
+            }
+        }
+
+        void OnUnitDestroyed(Unit unit)
+        {
+            if (_unitViews.TryGetValue(unit, out UnitView view))
+            {
+                _unitViews.Remove(unit);
+                if (view != null)
+                    Destroy(view.gameObject);
+            }
         }
 
         void CreateBuildingView(Building building)

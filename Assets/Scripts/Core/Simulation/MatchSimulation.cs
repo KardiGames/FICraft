@@ -37,6 +37,9 @@ namespace FICraft.Simulation
 
         public event Action<Building> BuildingPlaced;
         public event Action<Unit> UnitSpawned;
+        public event Action<Unit> UnitDestroyed;
+        public event Action<Building> BuildingDestroyed;
+        public event Action<Vector2, Vector2> ShotFired;
 
         public MatchSimulation(MatchConfig config)
         {
@@ -91,6 +94,13 @@ namespace FICraft.Simulation
                     SpawnUnitFrom,
                     dt);
             }
+
+            TargetingSystem.Tick(this);
+            MovementSystem.Tick(this, dt);
+            CombatSystem.Tick(this, dt);
+
+            RemoveDead();
+            UpdateResult();
         }
 
         public PlacementResult CheckPlacement(int ownerId, BuildingDefinition definition, Vector2Int cell)
@@ -149,13 +159,49 @@ namespace FICraft.Simulation
             return BaseCenter(ownerId == 0 ? 1 : 0);
         }
 
+        public Unit SpawnUnitAt(int ownerId, Vector2 position)
+        {
+            if (Result != MatchResult.InProgress || Config.unit == null)
+                return null;
+
+            var unit = new Unit(Config.unit, ownerId, position);
+            _units.Add(unit);
+            _players[ownerId].RegisterUnit();
+            UnitSpawned?.Invoke(unit);
+            return unit;
+        }
+
+        public void DebugSpawnUnits(int ownerId, int count)
+        {
+            if (Result != MatchResult.InProgress || count <= 0)
+                return;
+
+            Vector2 origin = BaseCenter(ownerId);
+            Vector2 toward = BaseCenter(1 - ownerId) - origin;
+            if (toward.sqrMagnitude < 0.0001f)
+                toward = Vector2.up;
+            else
+                toward.Normalize();
+
+            var side = new Vector2(-toward.y, toward.x);
+            for (int i = 0; i < count; i++)
+            {
+                float offset = (i - (count - 1) * 0.5f) * 0.45f;
+                SpawnUnitAt(ownerId, origin + toward * 1.2f + side * offset);
+            }
+        }
+
+        internal void RaiseShot(Vector2 from, Vector2 to)
+        {
+            ShotFired?.Invoke(from, to);
+        }
+
         void SpawnUnitFrom(Building producer)
         {
             PlayerEconomy economy = _players[producer.OwnerId];
             economy.ReleaseUnitReservation();
 
-            UnitDefinition definition = Config.unit;
-            if (definition == null)
+            if (Config.unit == null)
                 return;
 
             Vector2 origin = Grid.CellCenter(producer.Cell);
@@ -165,11 +211,44 @@ namespace FICraft.Simulation
             else
                 direction.Normalize();
 
-            float distance = 0.5f + definition.radius + 0.05f;
-            var unit = new Unit(definition, producer.OwnerId, origin + direction * distance);
-            _units.Add(unit);
-            economy.RegisterUnit();
-            UnitSpawned?.Invoke(unit);
+            float distance = 0.5f + Config.unit.radius + 0.05f;
+            SpawnUnitAt(producer.OwnerId, origin + direction * distance);
+        }
+
+        void RemoveDead()
+        {
+            for (int i = _units.Count - 1; i >= 0; i--)
+            {
+                Unit unit = _units[i];
+                if (unit.IsAlive)
+                    continue;
+
+                _units.RemoveAt(i);
+                _players[unit.OwnerId].UnregisterUnit();
+                UnitDestroyed?.Invoke(unit);
+            }
+
+            for (int i = _buildings.Count - 1; i >= 0; i--)
+            {
+                Building building = _buildings[i];
+                if (building.IsAlive)
+                    continue;
+
+                Grid.Release(building);
+                _buildings.RemoveAt(i);
+                BuildingDestroyed?.Invoke(building);
+            }
+        }
+
+        void UpdateResult()
+        {
+            if (Result != MatchResult.InProgress)
+                return;
+
+            if (GetBase(1) == null)
+                Result = MatchResult.PlayerWon;
+            else if (GetBase(0) == null)
+                Result = MatchResult.PlayerLost;
         }
     }
 }

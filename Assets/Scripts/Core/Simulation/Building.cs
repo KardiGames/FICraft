@@ -14,6 +14,11 @@ namespace FICraft.Simulation
         public float ConstructionRemaining { get; private set; }
         public bool IsProducing { get; private set; }
         public float ProductionElapsed { get; private set; }
+        public Unit TargetUnit { get; set; }
+        public float CooldownRemaining { get; set; }
+
+        public bool HasWeapon => Definition.weapon != null;
+        public float AttackRange => HasWeapon ? Definition.weapon.range : 0f;
 
         public Building(BuildingDefinition definition, int ownerId, Vector2Int cell)
         {
@@ -61,6 +66,12 @@ namespace FICraft.Simulation
                 return;
 
             Hp = Mathf.Max(0f, Hp - amount);
+        }
+
+        public void TickCooldown(float dt)
+        {
+            if (CooldownRemaining > 0f)
+                CooldownRemaining = Mathf.Max(0f, CooldownRemaining - dt);
         }
     }
 }

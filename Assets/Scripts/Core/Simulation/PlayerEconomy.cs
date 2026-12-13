@@ -110,5 +110,11 @@ namespace FICraft.Simulation
         {
             Units++;
         }
+
+        public void UnregisterUnit()
+        {
+            if (Units > 0)
+                Units--;
+        }
     }
 }
