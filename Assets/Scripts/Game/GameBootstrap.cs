@@ -30,9 +30,15 @@ namespace FICraft.Game
             runner.Initialize(Simulation, config.tickRate);
 
             var hud = gameObject.AddComponent<HudOverlay>();
+            hud.Initialize(Simulation, config);
+
             var build = gameObject.AddComponent<BuildController>();
-            build.Initialize(Simulation, config, hud);
-            hud.Initialize(Simulation, build, config);
+            build.Initialize(Simulation, config);
+
+            var selection = gameObject.AddComponent<SelectionController>();
+            selection.Initialize(Simulation, config, hud, build);
+
+            hud.Bind(build, runner);
         }
 
         public static void ConfigureCamera(Camera camera, int mapSize)

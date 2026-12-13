@@ -136,6 +136,30 @@ namespace FICraft.Simulation
             return PlacementResult.Success;
         }
 
+        public bool SelectProduction(int ownerId, Building building, int index)
+        {
+            if (building == null || !building.IsAlive || building.OwnerId != ownerId)
+                return false;
+            if (Result != MatchResult.InProgress)
+                return false;
+
+            ProductionDefinition production = building.Definition.production;
+            if (production == null)
+                return false;
+
+            int count = 0;
+            if (production.kind == ProductionKind.Factory && production.factoryRecipes != null)
+                count = production.factoryRecipes.Length;
+            else if (production.kind == ProductionKind.Barracks && production.unitRecipes != null)
+                count = production.unitRecipes.Length;
+
+            if (index < 0 || index >= count)
+                return false;
+
+            building.SelectProduction(index);
+            return true;
+        }
+
         public Building GetBase(int ownerId)
         {
             for (int i = 0; i < _buildings.Count; i++)
@@ -159,12 +183,13 @@ namespace FICraft.Simulation
             return BaseCenter(ownerId == 0 ? 1 : 0);
         }
 
-        public Unit SpawnUnitAt(int ownerId, Vector2 position)
+        public Unit SpawnUnitAt(int ownerId, Vector2 position, UnitDefinition definition = null)
         {
-            if (Result != MatchResult.InProgress || Config.unit == null)
+            definition = definition != null ? definition : Config.unit;
+            if (Result != MatchResult.InProgress || definition == null)
                 return null;
 
-            var unit = new Unit(Config.unit, ownerId, position);
+            var unit = new Unit(definition, ownerId, position);
             _units.Add(unit);
             _players[ownerId].RegisterUnit();
             UnitSpawned?.Invoke(unit);
@@ -196,12 +221,12 @@ namespace FICraft.Simulation
             ShotFired?.Invoke(from, to);
         }
 
-        void SpawnUnitFrom(Building producer)
+        void SpawnUnitFrom(Building producer, UnitDefinition definition)
         {
             PlayerEconomy economy = _players[producer.OwnerId];
             economy.ReleaseUnitReservation();
 
-            if (Config.unit == null)
+            if (definition == null)
                 return;
 
             Vector2 origin = Grid.CellCenter(producer.Cell);
@@ -211,8 +236,8 @@ namespace FICraft.Simulation
             else
                 direction.Normalize();
 
-            float distance = 0.5f + Config.unit.radius + 0.05f;
-            SpawnUnitAt(producer.OwnerId, origin + direction * distance);
+            float distance = 0.5f + definition.radius + 0.05f;
+            SpawnUnitAt(producer.OwnerId, origin + direction * distance, definition);
         }
 
         void RemoveDead()
@@ -233,6 +258,13 @@ namespace FICraft.Simulation
                 Building building = _buildings[i];
                 if (building.IsAlive)
                     continue;
+
+                if (building.IsProducing
+                    && building.Definition.production != null
+                    && building.Definition.production.kind == ProductionKind.Barracks)
+                {
+                    _players[building.OwnerId].ReleaseUnitReservation();
+                }
 
                 Grid.Release(building);
                 _buildings.RemoveAt(i);

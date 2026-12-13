@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36267a10810db0b49880b366e90539cc, type: 3}
   m_Name: Unit
   m_EditorClassIdentifier: FICraft.Core::FICraft.Data.UnitDefinition
-  displayName: "\u0411\u043E\u0435\u0446"
+  displayName: "\u042E\u043D\u0438\u04421"
   maxHp: 80
   moveSpeed: 1.5
   radius: 0.3

@@ -1,5 +1,6 @@
 using System;
 using FICraft.Data;
+using UnityEngine;
 
 namespace FICraft.Simulation
 {
@@ -9,72 +10,90 @@ namespace FICraft.Simulation
             Building building,
             PlayerEconomy economy,
             int unitCap,
-            Action<Building> spawnUnit,
+            Action<Building, UnitDefinition> spawnUnit,
             float dt)
         {
             if (!building.IsCompleted || !building.IsAlive || dt <= 0f)
                 return;
 
             ProductionDefinition production = building.Definition.production;
-            if (production == null || production.kind == ProductionKind.None)
+            if (production == null)
                 return;
 
-            if (production.kind == ProductionKind.Continuous)
-                TickContinuous(economy, production, dt);
-            else
-                TickBatch(building, economy, production, unitCap, spawnUnit, dt);
-        }
-
-        static void TickContinuous(PlayerEconomy economy, ProductionDefinition production, float dt)
-        {
-            if (production.input != ResourceKind.None && production.inputPerSecond > 0f)
+            switch (production.kind)
             {
-                float cost = production.inputPerSecond * dt;
-                if (!economy.TrySpend(production.input, cost))
-                    return;
+                case ProductionKind.OreIncome:
+                    economy.AddOre(production.orePerSecond * dt);
+                    break;
+                case ProductionKind.Factory:
+                    TickFactory(building, economy, production, dt);
+                    break;
+                case ProductionKind.Barracks:
+                    TickBarracks(building, economy, production, unitCap, spawnUnit, dt);
+                    break;
             }
-
-            if (production.output != ResourceKind.None && production.outputPerSecond > 0f)
-                economy.Add(production.output, production.outputPerSecond * dt);
         }
 
-        static void TickBatch(
+        static void TickFactory(
+            Building building,
+            PlayerEconomy economy,
+            ProductionDefinition production,
+            float dt)
+        {
+            FactoryRecipe[] recipes = production.factoryRecipes;
+            if (recipes == null || recipes.Length == 0)
+                return;
+
+            int index = Mathf.Clamp(building.SelectedProductionIndex, 0, recipes.Length - 1);
+            FactoryRecipe recipe = recipes[index];
+            if (recipe == null || recipe.outputPart == null)
+                return;
+
+            if (!economy.TrySpendOre(recipe.orePerSecond * dt))
+                return;
+
+            economy.AddPart(recipe.outputPart, recipe.partsPerSecond * dt);
+        }
+
+        static void TickBarracks(
             Building building,
             PlayerEconomy economy,
             ProductionDefinition production,
             int unitCap,
-            Action<Building> spawnUnit,
+            Action<Building, UnitDefinition> spawnUnit,
             float dt)
         {
+            UnitRecipe[] recipes = production.unitRecipes;
+            if (recipes == null || recipes.Length == 0)
+                return;
+
             if (!building.IsProducing)
             {
-                if (production.output == ResourceKind.Unit && !economy.TryReserveUnitSlot(unitCap))
+                int index = Mathf.Clamp(building.SelectedProductionIndex, 0, recipes.Length - 1);
+                UnitRecipe recipe = recipes[index];
+                if (recipe == null || recipe.unit == null || recipe.part == null)
                     return;
 
-                if (production.input != ResourceKind.None && !economy.TrySpend(production.input, production.batchInputAmount))
+                if (!economy.TryReserveUnitSlot(unitCap))
+                    return;
+
+                if (!economy.TrySpendPart(recipe.part, recipe.partCost))
                 {
-                    if (production.output == ResourceKind.Unit)
-                        economy.ReleaseUnitReservation();
+                    economy.ReleaseUnitReservation();
                     return;
                 }
 
-                building.BeginProduction();
+                building.BeginProduction(index, recipe.unit, recipe.durationSeconds);
             }
 
-            if (!building.AdvanceProduction(dt, production.batchDurationSeconds))
+            if (!building.AdvanceProduction(dt))
                 return;
 
-            if (production.output == ResourceKind.Unit)
-            {
-                if (spawnUnit != null)
-                    spawnUnit(building);
-                else
-                    economy.ReleaseUnitReservation();
-                return;
-            }
-
-            if (production.output != ResourceKind.None)
-                economy.Add(production.output, production.batchOutputAmount);
+            UnitDefinition unit = building.TakeProducedUnit();
+            if (spawnUnit != null && unit != null)
+                spawnUnit(building, unit);
+            else
+                economy.ReleaseUnitReservation();
         }
     }
 }

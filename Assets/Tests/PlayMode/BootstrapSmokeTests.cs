@@ -21,6 +21,8 @@ namespace FICraft.PlayModeTests
             Assert.That(root.GetComponent("WorldView"), Is.Not.Null, "WorldView was not created at runtime.");
             Assert.That(root.GetComponent("HudOverlay"), Is.Not.Null, "HudOverlay was not created at runtime.");
             Assert.That(GameObject.Find("Ground"), Is.Not.Null, "Ground was not created at runtime.");
+            Assert.That(GameObject.Find("HUD"), Is.Not.Null, "HUD canvas was not created at runtime.");
+            Assert.That(GameObject.Find("EventSystem"), Is.Not.Null, "EventSystem was not created at runtime.");
         }
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using FICraft.Data;
 using UnityEngine;
 
@@ -9,9 +10,9 @@ namespace FICraft.Simulation
         const float Epsilon = 0.0001f;
 
         readonly EconomyConfig _config;
+        readonly Dictionary<PartDefinition, float> _parts = new Dictionary<PartDefinition, float>();
 
         public float Ore { get; private set; }
-        public float Parts { get; private set; }
         public int Units { get; private set; }
         public int ReservedUnits { get; private set; }
         public int TotalUnitSlots => Units + ReservedUnits;
@@ -22,7 +23,36 @@ namespace FICraft.Simulation
         {
             _config = config ?? throw new ArgumentNullException(nameof(config));
             Ore = Mathf.Clamp(config.startingOre, 0f, config.oreCap);
-            Parts = Mathf.Clamp(config.startingParts, 0f, config.partsCap);
+        }
+
+        public float GetPart(PartDefinition part)
+        {
+            if (part == null)
+                return 0f;
+
+            return _parts.TryGetValue(part, out float amount) ? amount : 0f;
+        }
+
+        public void AddPart(PartDefinition part, float amount)
+        {
+            if (part == null || amount <= 0f)
+                return;
+
+            _parts[part] = Mathf.Min(PartsCap, GetPart(part) + amount);
+        }
+
+        public bool CanAffordPart(PartDefinition part, float amount)
+        {
+            return GetPart(part) + Epsilon >= amount;
+        }
+
+        public bool TrySpendPart(PartDefinition part, float amount)
+        {
+            if (part == null || !CanAffordPart(part, amount))
+                return false;
+
+            _parts[part] = Mathf.Max(0f, GetPart(part) - amount);
+            return true;
         }
 
         public bool CanAffordOre(float amount)
@@ -39,56 +69,10 @@ namespace FICraft.Simulation
             return true;
         }
 
-        public bool CanAffordParts(float amount)
-        {
-            return Parts + Epsilon >= amount;
-        }
-
-        public bool TrySpendParts(float amount)
-        {
-            if (!CanAffordParts(amount))
-                return false;
-
-            Parts = Mathf.Max(0f, Parts - amount);
-            return true;
-        }
-
         public void AddOre(float amount)
         {
             if (amount > 0f)
                 Ore = Mathf.Min(OreCap, Ore + amount);
-        }
-
-        public void AddParts(float amount)
-        {
-            if (amount > 0f)
-                Parts = Mathf.Min(PartsCap, Parts + amount);
-        }
-
-        public bool TrySpend(ResourceKind resource, float amount)
-        {
-            switch (resource)
-            {
-                case ResourceKind.Ore:
-                    return TrySpendOre(amount);
-                case ResourceKind.Parts:
-                    return TrySpendParts(amount);
-                default:
-                    return true;
-            }
-        }
-
-        public void Add(ResourceKind resource, float amount)
-        {
-            switch (resource)
-            {
-                case ResourceKind.Ore:
-                    AddOre(amount);
-                    break;
-                case ResourceKind.Parts:
-                    AddParts(amount);
-                    break;
-            }
         }
 
         public bool TryReserveUnitSlot(int unitCap)

@@ -14,10 +14,14 @@ namespace FICraft.Simulation
         public float ConstructionRemaining { get; private set; }
         public bool IsProducing { get; private set; }
         public float ProductionElapsed { get; private set; }
+        public int SelectedProductionIndex { get; private set; }
+        public int ActiveProductionIndex { get; private set; } = -1;
+        public UnitDefinition ActiveUnit { get; private set; }
+        public float ActiveDurationSeconds { get; private set; }
         public Unit TargetUnit { get; set; }
         public float CooldownRemaining { get; set; }
 
-        public bool HasWeapon => Definition.weapon != null;
+        public bool HasWeapon => Definition.isArmed && Definition.weapon != null;
         public float AttackRange => HasWeapon ? Definition.weapon.range : 0f;
 
         public Building(BuildingDefinition definition, int ownerId, Vector2Int cell)
@@ -43,21 +47,39 @@ namespace FICraft.Simulation
             }
         }
 
-        public void BeginProduction()
+        public void SelectProduction(int index)
         {
+            if (index >= 0)
+                SelectedProductionIndex = index;
+        }
+
+        public void BeginProduction(int index, UnitDefinition unit, float duration)
+        {
+            ActiveProductionIndex = index;
+            ActiveUnit = unit;
+            ActiveDurationSeconds = Mathf.Max(0f, duration);
             IsProducing = true;
             ProductionElapsed = 0f;
         }
 
-        public bool AdvanceProduction(float dt, float duration)
+        public bool AdvanceProduction(float dt)
         {
             ProductionElapsed += dt;
-            if (ProductionElapsed + 0.0001f < duration)
+            if (ProductionElapsed + 0.0001f < ActiveDurationSeconds)
                 return false;
 
             IsProducing = false;
             ProductionElapsed = 0f;
             return true;
+        }
+
+        public UnitDefinition TakeProducedUnit()
+        {
+            UnitDefinition unit = ActiveUnit;
+            ActiveUnit = null;
+            ActiveProductionIndex = -1;
+            ActiveDurationSeconds = 0f;
+            return unit;
         }
 
         public void ApplyDamage(float amount)

@@ -14,16 +14,9 @@ namespace FICraft.Data
     public enum ProductionKind
     {
         None,
-        Continuous,
-        Batch
-    }
-
-    public enum ResourceKind
-    {
-        None,
-        Ore,
-        Parts,
-        Unit
+        OreIncome,
+        Factory,
+        Barracks
     }
 
     public enum VisualShape
@@ -35,16 +28,29 @@ namespace FICraft.Data
     }
 
     [Serializable]
+    public sealed class FactoryRecipe
+    {
+        public PartDefinition outputPart;
+        public float orePerSecond = 1f;
+        public float partsPerSecond = 1f;
+    }
+
+    [Serializable]
+    public sealed class UnitRecipe
+    {
+        public UnitDefinition unit;
+        public PartDefinition part;
+        public float partCost = 2f;
+        public float durationSeconds = 3f;
+    }
+
+    [Serializable]
     public sealed class ProductionDefinition
     {
         public ProductionKind kind = ProductionKind.None;
-        public ResourceKind input = ResourceKind.None;
-        public float inputPerSecond;
-        public ResourceKind output = ResourceKind.None;
-        public float outputPerSecond;
-        public float batchInputAmount;
-        public float batchOutputAmount = 1f;
-        public float batchDurationSeconds = 1f;
+        public float orePerSecond = 3f;
+        public FactoryRecipe[] factoryRecipes = new FactoryRecipe[0];
+        public UnitRecipe[] unitRecipes = new UnitRecipe[0];
     }
 
     [Serializable]
@@ -74,6 +80,7 @@ namespace FICraft.Data
         public float maxHp = 300f;
         public Vector2Int footprint = Vector2Int.one;
         public ProductionDefinition production = new ProductionDefinition();
+        public bool isArmed;
         public WeaponDefinition weapon;
         public VisualDefinition visual = new VisualDefinition();
     }

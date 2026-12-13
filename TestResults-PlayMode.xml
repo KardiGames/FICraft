@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 21:03:28Z" end-time="2026-12-12 21:03:28Z" duration="0,4706847">
-  <test-suite type="TestSuite" id="1009" name="FICraft" fullname="FICraft" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 21:03:28Z" end-time="2026-12-12 21:03:28Z" duration="0.470685" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-13 15:45:43Z" end-time="2026-12-13 15:45:44Z" duration="0,9307196">
+  <test-suite type="TestSuite" id="1009" name="FICraft" fullname="FICraft" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-13 15:45:43Z" end-time="2026-12-13 15:45:44Z" duration="0.930720" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="PlayMode" />
     </properties>
-    <test-suite type="Assembly" id="1003" name="FICraft.PlayMode.Tests.dll" fullname="C:/Users/1/Unity/FICraft/Library/ScriptAssemblies/FICraft.PlayMode.Tests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 21:03:28Z" end-time="2026-12-12 21:03:28Z" duration="0.453970" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1003" name="FICraft.PlayMode.Tests.dll" fullname="C:/Users/1/Unity/FICraft/Library/ScriptAssemblies/FICraft.PlayMode.Tests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-13 15:45:43Z" end-time="2026-12-13 15:45:44Z" duration="0.913414" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="3216" />
+        <property name="_PID" value="11852" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="PlayMode" />
         <property name="EditorOnly" value="False" />
       </properties>
-      <test-suite type="TestSuite" id="1004" name="FICraft" fullname="FICraft" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 21:03:28Z" end-time="2026-12-12 21:03:28Z" duration="0.452697" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1004" name="FICraft" fullname="FICraft" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-13 15:45:43Z" end-time="2026-12-13 15:45:44Z" duration="0.911761" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1005" name="PlayModeTests" fullname="FICraft.PlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 21:03:28Z" end-time="2026-12-12 21:03:28Z" duration="0.451503" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1005" name="PlayModeTests" fullname="FICraft.PlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-13 15:45:43Z" end-time="2026-12-13 15:45:44Z" duration="0.910460" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestFixture" id="1001" name="BootstrapSmokeTests" fullname="FICraft.PlayModeTests.BootstrapSmokeTests" classname="FICraft.PlayModeTests.BootstrapSmokeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-12 21:03:28Z" end-time="2026-12-12 21:03:28Z" duration="0.448696" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1001" name="BootstrapSmokeTests" fullname="FICraft.PlayModeTests.BootstrapSmokeTests" classname="FICraft.PlayModeTests.BootstrapSmokeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-13 15:45:43Z" end-time="2026-12-13 15:45:44Z" duration="0.907402" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1002" name="SampleSceneBootsWithoutErrors" fullname="FICraft.PlayModeTests.BootstrapSmokeTests.SampleSceneBootsWithoutErrors" methodname="SampleSceneBootsWithoutErrors" classname="FICraft.PlayModeTests.BootstrapSmokeTests" runstate="Runnable" seed="1670331971" result="Passed" start-time="2026-12-12 21:03:28Z" end-time="2026-12-12 21:03:28Z" duration="0.423422" asserts="0">
+            <test-case id="1002" name="SampleSceneBootsWithoutErrors" fullname="FICraft.PlayModeTests.BootstrapSmokeTests.SampleSceneBootsWithoutErrors" methodname="SampleSceneBootsWithoutErrors" classname="FICraft.PlayModeTests.BootstrapSmokeTests" runstate="Runnable" seed="688225556" result="Passed" start-time="2026-12-13 15:45:43Z" end-time="2026-12-13 15:45:43Z" duration="0.882186" asserts="0">
               <properties>
                 <property name="_JOINTYPE" value="UnityCombinatorial" />
                 <property name="retryIteration" value="0" />

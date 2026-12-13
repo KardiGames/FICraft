@@ -16,11 +16,18 @@ MonoBehaviour:
   playerBaseCell: {x: 5, y: 5}
   enemyBaseCell: {x: 19, y: 19}
   unitCap: 30
-  tickRate: 30
+  tickRate: 30.1
   economy: {fileID: 11400000, guid: a0de3fc0fd0823d42a84d730e820ab41, type: 2}
   baseBuilding: {fileID: 11400000, guid: 183da0f6f8602a441816f7e64b3bbabb, type: 2}
   buildableBuildings:
   - {fileID: 11400000, guid: f592fc269dd2a91468808dd33350d856, type: 2}
   - {fileID: 11400000, guid: 57ef2f086fd037e4faeef706c2ac368e, type: 2}
   - {fileID: 11400000, guid: fe804658ecf45eb44800c2f420302dbf, type: 2}
+  parts:
+  - {fileID: 11400000, guid: 9fd117813e5bb3e4d805992a73a6a982, type: 2}
+  - {fileID: 11400000, guid: 009da2991acb52b4c8c2483af98cffb6, type: 2}
+  - {fileID: 11400000, guid: 87665dc17efc44f4aad6b3623179f61f, type: 2}
+  units:
+  - {fileID: 11400000, guid: 6d95ad699c2a5094e8e87432e93454d0, type: 2}
+  - {fileID: 11400000, guid: 846bbeff6e525404e82c49744b1f13cd, type: 2}
   unit: {fileID: 11400000, guid: 6d95ad699c2a5094e8e87432e93454d0, type: 2}

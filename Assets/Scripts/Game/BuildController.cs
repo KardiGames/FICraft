@@ -9,7 +9,6 @@ namespace FICraft.Game
     {
         MatchSimulation _simulation;
         MatchConfig _config;
-        HudOverlay _hud;
         Camera _camera;
 
         BuildingDefinition _selected;
@@ -24,11 +23,10 @@ namespace FICraft.Game
         public BuildingDefinition Selected => _selected;
         public string CurrentMessage => Time.time <= _messageUntil ? _message : string.Empty;
 
-        public void Initialize(MatchSimulation simulation, MatchConfig config, HudOverlay hud)
+        public void Initialize(MatchSimulation simulation, MatchConfig config)
         {
             _simulation = simulation;
             _config = config;
-            _hud = hud;
             _camera = Camera.main;
 
             if (_camera == null)
@@ -76,13 +74,13 @@ namespace FICraft.Game
                 return;
             }
 
-            if (_hud != null && _hud.IsPointerOverHud(mouse.position.ReadValue()))
+            if (GridPointer.IsPointerOverUi())
             {
                 HideHelpers();
                 return;
             }
 
-            if (!TryGetPointerCell(mouse.position.ReadValue(), out Vector2Int cell))
+            if (!GridPointer.TryGetCell(_camera, _config.mapSize, mouse.position.ReadValue(), out Vector2Int cell))
             {
                 HideHelpers();
                 return;
@@ -143,24 +141,6 @@ namespace FICraft.Game
         {
             Keyboard keyboard = Keyboard.current;
             return keyboard != null && keyboard.escapeKey.wasPressedThisFrame;
-        }
-
-        bool TryGetPointerCell(Vector2 screenPosition, out Vector2Int cell)
-        {
-            cell = default;
-            Ray ray = _camera.ScreenPointToRay(screenPosition);
-            var ground = new Plane(Vector3.up, Vector3.zero);
-            if (!ground.Raycast(ray, out float distance))
-                return false;
-
-            Vector3 point = ray.GetPoint(distance);
-            int x = Mathf.RoundToInt(point.x);
-            int z = Mathf.RoundToInt(point.z);
-            if (x < 0 || z < 0 || x >= _config.mapSize || z >= _config.mapSize)
-                return false;
-
-            cell = new Vector2Int(x, z);
-            return true;
         }
 
         void CreateHighlight()

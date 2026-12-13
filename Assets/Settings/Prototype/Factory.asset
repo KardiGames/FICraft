@@ -19,14 +19,20 @@ MonoBehaviour:
   maxHp: 300
   footprint: {x: 1, y: 1}
   production:
-    kind: 1
-    input: 1
-    inputPerSecond: 1
-    output: 2
-    outputPerSecond: 1
-    batchInputAmount: 0
-    batchOutputAmount: 1
-    batchDurationSeconds: 1
+    kind: 2
+    orePerSecond: 3
+    factoryRecipes:
+    - outputPart: {fileID: 11400000, guid: 9fd117813e5bb3e4d805992a73a6a982, type: 2}
+      orePerSecond: 1
+      partsPerSecond: 1
+    - outputPart: {fileID: 11400000, guid: 009da2991acb52b4c8c2483af98cffb6, type: 2}
+      orePerSecond: 1
+      partsPerSecond: 1
+    - outputPart: {fileID: 11400000, guid: 87665dc17efc44f4aad6b3623179f61f, type: 2}
+      orePerSecond: 1
+      partsPerSecond: 1
+    unitRecipes: []
+  isArmed: 0
   weapon:
     damage: 8
     range: 2.5

@@ -6,7 +6,6 @@ namespace FICraft.Data
     public sealed class EconomyConfig : ScriptableObject
     {
         public float startingOre = 100f;
-        public float startingParts;
         public float oreCap = 9999f;
         public float partsCap = 9999f;
     }

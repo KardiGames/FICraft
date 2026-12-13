@@ -16,17 +16,14 @@ MonoBehaviour:
   category: 3
   cost: 40
   buildTime: 2
-  maxHp: 500
+  maxHp: 130
   footprint: {x: 1, y: 1}
   production:
     kind: 0
-    input: 0
-    inputPerSecond: 0
-    output: 0
-    outputPerSecond: 0
-    batchInputAmount: 0
-    batchOutputAmount: 1
-    batchDurationSeconds: 1
+    orePerSecond: 3
+    factoryRecipes: []
+    unitRecipes: []
+  isArmed: 1
   weapon:
     damage: 20
     range: 4

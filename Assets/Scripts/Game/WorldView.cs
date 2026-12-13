@@ -146,7 +146,10 @@ namespace FICraft.Game
             root.transform.SetParent(transform, false);
 
             var view = root.AddComponent<UnitView>();
-            view.Initialize(unit, PrimitiveFactory.TeamColor(unit.OwnerId));
+            Color teamColor = PrimitiveFactory.TeamColor(unit.OwnerId);
+            Color visualColor = unit.Definition.visual != null ? unit.Definition.visual.color : Color.white;
+            Color color = visualColor == Color.white ? teamColor : Color.Lerp(teamColor, visualColor, 0.5f);
+            view.Initialize(unit, color);
             _unitViews.Add(unit, view);
         }
     }

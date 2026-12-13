@@ -13,6 +13,8 @@ namespace FICraft.Data
         public EconomyConfig economy;
         public BuildingDefinition baseBuilding;
         public BuildingDefinition[] buildableBuildings = new BuildingDefinition[0];
+        public PartDefinition[] parts = new PartDefinition[0];
+        public UnitDefinition[] units = new UnitDefinition[0];
         public UnitDefinition unit;
     }
 }

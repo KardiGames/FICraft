@@ -13,6 +13,5 @@ MonoBehaviour:
   m_Name: EconomyConfig
   m_EditorClassIdentifier: FICraft.Core::FICraft.Data.EconomyConfig
   startingOre: 100
-  startingParts: 0
   oreCap: 9999
   partsCap: 9999
