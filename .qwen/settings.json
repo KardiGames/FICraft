@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"c:\\program files\\unity\\hub\\editor\\6000.4.0f1\\editor\\unity.exe\" *)"
+    ]
+  },
+  "$version": 4
+}
