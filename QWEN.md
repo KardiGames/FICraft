@@ -107,10 +107,45 @@ Unity Test Framework 1.6.0 is installed. EditMode tests live in `Assets/Tests/Ed
 "C:\Program Files\Unity\Hub\Editor\6000.4.0f1\Editor\Unity.exe" -batchmode -projectPath "c:\Users\1\Unity\FICraft" -runTests -testPlatform PlayMode -testResults TestResults-PlayMode.xml -logFile -
 ```
 
+## Agent control (Unity Pipeline)
+
+`com.unity.pipeline` 1.1.0 is installed (manifest dependency), so an agent can drive a **running** Editor instead of relaunching Unity for every check. The CLI is `C:\Users\1\AppData\Local\Unity\bin\unity.exe` (v1.3.0); always pass `--project-path "c:\Users\1\Unity\FICraft"` so it reads the port straight from the project instead of scanning processes. The matching agent skill is `C:\Users\1\.qwen\skills\unity-pipeline\SKILL.md`.
+
+Start a headless Editor in the background (no `-quit`, the process stays alive and holds the project):
+
+```bat
+"C:\Program Files\Unity\Hub\Editor\6000.4.0f1\Editor\Unity.exe" -projectPath "c:\Users\1\Unity\FICraft" -batchmode -logFile "c:\Users\1\Unity\FICraft\Logs\pipeline-editor.log"
+```
+
+Then drive it:
+
+```bat
+unity.exe status --project-path "c:\Users\1\Unity\FICraft" --until-ready
+unity.exe command console status --project-path "c:\Users\1\Unity\FICraft"
+unity.exe command scene open --path Scenes/SampleScene --project-path "c:\Users\1\Unity\FICraft"
+unity.exe command test run --mode editor --project-path "c:\Users\1\Unity\FICraft"
+unity.exe command editor.playmode start --project-path "c:\Users\1\Unity\FICraft"
+unity.exe command capture game_view --source screen --output-path Screenshots/hud.png --project-path "c:\Users\1\Unity\FICraft"
+```
+
+- `capture game_view` **does** work in batchmode — it opens a Game view and renders it, so visual checks no longer require a human in the Editor. `capture editor_window` and `scene_view --source screen` are not available in batchmode.
+- Stop Play Mode (`editor.playmode stop`) before `test run`, otherwise the run fails with "An unexpected error happened while running tests".
+- A running headless Editor locks the project: stop it before opening the project in Unity Hub.
+
+## Unity MCP integration
+
+- Pipeline server (`com.unity.pipeline`, port 7800) speaks the CLI protocol, **not** MCP.
+  `unity mcp` starts a stdio MCP wrapper exposing `mcp__unity__<group>` tools (each takes a `command` arg).
+- `unity mcp configure` has no `qwen` client → register manually, user scope:
+  ```bat
+  qwen mcp add unity "%LOCALAPPDATA%\Unity\bin\unity.exe" --scope user --description "Unity Editor via com.unity.pipeline" -- mcp --tool-groups --cli-tools
+  qwen mcp list          :: expect "unity ... - Connected"
+  qwen mcp reconnect -a  :: load into running session
+
 ## Version Control
 
-- This directory is **not a Git repository** and has no `.gitignore` (`com.unity.collab-proxy` is present but no Plastic workspace is configured). Do not initialize a repository or commit without being asked.
-- If version control is set up, exclude `Library/`, `Logs/`, `Temp/`, `Obj/`, `Build/`, `Builds/`, `UserSettings/`, `MemoryCaptures/`, and `Recordings/`; keep `Assets/`, `Packages/`, and `ProjectSettings/`.
+- The directory **is** a Git repository (branch `main`) with the standard Unity `.gitignore`; do not commit or rewrite history without being asked.
+- Excluded: `Library/`, `Logs/`, `Temp/`, `Obj/`, `Build/`, `Builds/`, `UserSettings/`, `Screenshots/`, `MemoryCaptures/`, `Recordings/`; keep `Assets/`, `Packages/`, and `ProjectSettings/`.
 
 ## Known Quirks
 
